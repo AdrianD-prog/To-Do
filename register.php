@@ -52,8 +52,9 @@
 
             if($row = $stmt->fetch(PDO::FETCH_ASSOC))
             {
-                $_SESSION['e_nick'] = "Podana nazwa użytkownika jest zajęta!";
+                $_SESSION['e_nick'] = "Podana nazwa użytkownika jest zajęta! ";
                 header("Location: index.php");
+                exit();
             }
             else
             {
@@ -63,6 +64,14 @@
                 // dodajemy uzytkownika
                 $stmt = $pdo->prepare("INSERT INTO users(nick, email, password) VALUES (?,?,?)");
                 $stmt->execute([$nick, $emailS, $hashedPassword]);
+
+                // komunikat o utworzeniu konta
+                $_SESSION['register'] = 
+                "<script>
+                    alert('Pomyślnie zarejestrowano!');
+                </script>";
+                header("Location:index.php");
+                exit();
             }
             
 
@@ -72,11 +81,13 @@
             
         }else{
             header("Location: index.php");
+            exit();
         }
 
 
         
     }else{
         header("Location: index.php");
+        exit();
     }
 ?>

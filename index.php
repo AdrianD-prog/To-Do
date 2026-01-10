@@ -68,9 +68,42 @@
                 <input type="submit" value="Zarejestruj" id="register" name="register" disabled>
             </fieldset>
         </form>
+
+        <form method="post" action="login.php">
+            <fieldset>
+                <legend>Logowanie</legend>
+                <label for="nick">
+                    <input type="text" name="nick" id="" placeholder="Nick">
+                </label>
+                <br>
+                <label for="email">
+                    <input type="email" name="email" id="" placeholder="E-mail">
+                </label>
+                <br>
+                <label for="password">
+                    <input type="password" name="password" id=""
+                    placeholder="Hasło">
+                </label>
+                <br>
+                <input type="submit" value="Zaloguj">
+                <br>
+                <?php
+                    if(isset($_SESSION['e_login'])){
+                        echo "<p class='error'>".$_SESSION['e_login']."</p>";
+                        unset($_SESSION['e_login']);
+                    }
+                ?>
+            </fieldset>
+        </form>
     </main>
 <script src="script.js">
   
 </script>
+<?php
+    if(isset($_SESSION['register'])){
+        echo $_SESSION['register'];
+        unset($_SESSION['register']);
+    }
+?>
 </body>
 </html>
