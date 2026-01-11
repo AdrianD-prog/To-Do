@@ -9,9 +9,15 @@ body{
     background: #fbf2d5;
 }
 header{
+    box-sizing: border-box;
+    padding: 20px;
+    margin: 0.5%;
     background-color: #fdc57b;
-    width: 100%;
+    width: 99%;
     height: 100px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 10px#c7bcbc;
+
 }
 header > h1{
     margin: auto;
@@ -45,4 +51,41 @@ input{
     margin: 0px;
     font-size: 10px;
     color:red;
+}
+#add{
+    display:flex;
+    align-items: center;
+    float: left;
+    width: 19%;
+    height: 300px;
+    border-radius: 15px;
+    background-color: #fcfaf2;
+    box-sizing: border-box;
+    margin: 0.5%;
+    box-shadow: 0px 0px 10px#c7bcbc;
+    overflow: scroll;
+    border: none;
+}
+textarea{
+    height: 100px;
+    width: 150px;
+    border: none;
+    box-shadow: 0px 0px 10px#c7bcbc;
+    border-radius: 15px;
+
+}
+#tasks{
+    display:flex;
+    align-items: center;
+    float: right;
+    width: 79%;
+    height: 300px;
+    border-radius: 15px;
+    background-color: #fcfaf3;
+    box-sizing: border-box;
+    margin: 0.5%;
+    box-shadow: 0px 0px 10px#c7bcbc;
+    overflow: scroll;
+    justify-content: center;
+    border: none;
 }
