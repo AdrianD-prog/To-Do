@@ -96,7 +96,7 @@
             </fieldset>
         </form>
     </main>
-<script src="script.js">
+<script src="indexAcceptRules.js">
   
 </script>
 <?php

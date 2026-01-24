@@ -1,21 +1,33 @@
+<?php
+    session_start();
+    if(!isset($_SESSION['logged']))
+    {
+        header("Location: index.php");
+        exit();
+    }
+    include_once("connect.php");
+    $pdo = new PDO('mysql:host='.$db_host.';dbname='.$db_name,$db_user,$db_pass);
+?>
 <!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="test.css">
     <title>To Do</title>
 </head>
 <body>
     <nav>
-            <div class="hamburger" id="hamburger">
-                <h3>TO DO</h3>
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <div style="clear: both;"></div>
             <ul class="menu" id="menu">
+                <li id="hamburger">
+                    <h3>TO DO</h3>
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </li>
                 <li><a href="#">
                         M
                        <p> Strona główna </p>
@@ -42,74 +54,72 @@
         <header>
             <h2>Dashboard</h2>
             <div id="account">
-                <div id="img"></div>
-                <p>Adamek</p>
-                <div id="more">
+                <div class="imgInAccount"></div>
+                <p>
+                <?php echo $_SESSION['nick'];?>
+                </p>
+                <button id="more">
                     <span></span>
                     <span></span>
                     <span></span>
-                </div>
+                </button>
             </div>
         </header>
 
+
+        <div id="accountPanel">
+            <div>
+                <span id="close">X</span>
+                <p>Zmiany</p>
+                <span></span>
+            </div>
+           
+
+        </div>
+
+
         <section>
-            <fieldset id="tasks">
+            <fieldset id="tasks" class="elementInSection">
                 <legend>
-                    <h1>Tasks</h1>        
+                    <h1>
+                        Tasks
+                    </h1>        
+                </legend>
+
+                <?php
+                    $stmt = $pdo->prepare("SELECT ");
+
+
+                ?>
+            </fieldset>
+
+            <fieldset id="chart" class="elementInSection">
+                <legend>
+                    <h1>
+                        Chart
+                    </h1>
                 </legend>
             </fieldset>
 
-            <div id="chart">
+            <div id="activity" class="elementInSection">
 
             </div>
 
-            <div id="activity">
-
-            </div>
-
-            <div id="points">
+            <div id="points" class="elementInSection">
 
             </div>
         </section>
-
+        
     </main>
-
+    <script src="todoSlideNav.js"></script>
     <script>
-        const hamburger = document.getElementById('hamburger');
-        const menu = document.getElementById('menu');
-        const nav = document.querySelector("nav");
-        const hid = document.querySelectorAll("a > p");
-        const main = document.querySelector("main");
-        const navh3 = document.querySelector("#hamburger > h3");
-
-        setInterval(()=>{
-            main.style.height = document.documentElement.clientHeight+"px";
-            nav.style.height = document.documentElement.clientHeight+"px";
-        },100);
         
-        
-        hamburger.addEventListener('click', () => {
-            menu.classList.toggle('active');
-            hamburger.classList.toggle('active');
-            
-            if(hamburger.classList.contains('active')){
-                nav.classList.add("higherNav");
-                navh3.classList.add("show");
-                hid.forEach(element => {
-                    element.classList.add("show");
-                });
-            }
-            else{
-                nav.classList.remove("higherNav");
-                navh3.classList.remove("show");
-                hid.forEach(element => {
-                    element.classList.remove("show");
-                });
 
-            }
-           
+        document.getElementById("more").addEventListener("click",()=>{
+            document.getElementById("accountPanel").classList.toggle("showPanel");
+
+
         });
-
     </script>
 </body>
 </html>

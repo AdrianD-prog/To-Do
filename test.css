@@ -12,52 +12,51 @@ nav{
     top:0;
     position: fixed;
     text-align: center;
-    width: 2.5%;
+    width: 2.5vw;
     background-color: rgb(63, 63, 63);
-    height: 1000px;
+    height: 100vh;
     overflow: hidden;
     box-shadow: 0px 10px 10px #000;
-    transition: 0.3s;
+    transition: width 0.3s;
+
 
 }
-ul{
+nav ul{
     list-style-type: none;
     margin: auto;
     box-sizing: border-box;
     width: 100%;
     padding: 0%;
 }
+#hamburger{
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+#hamburger *{
+    border: red solid 1px;
+}
+#hamburger h3{
+    display: none;
+}
 .hamburger{
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     cursor: pointer;
 }
-.hamburger:hover{
+#hamburger:hover{
     background-color: #666;
 }
 .hamburger span{
     background: #ffffff;
     width: 25px;
     height: 3px;
-    margin: 3px auto;
+    margin: 3px 0px;
     float: right;
 }
-.hamburger h3{
-    display: none;
-    float: left;
-}
-a{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    width: 100%;
-    height: 100%;
-    text-decoration: none;
-    font-weight: 700;
-    color: #ffffff;
-}
-li{
+nav ul li{
     height: 50px;
     margin:0px;
     box-sizing: border-box;
@@ -68,23 +67,34 @@ li{
     
     
 }
-li p{
+nav ul li:hover{
+    background:#666;
+    box-shadow: 0px 0px 10px #000;
+}
+nav ul li a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    font-weight: 700;
+    color: #ffffff;
+}
+nav ul li p{
     display: none;
     margin-left: 10px;
     opacity: 0;
-    transition: 2s;
+    transition:display 2s;
     
-}
-li:hover{
-    background:#666;
-    box-shadow: 0px 0px 10px #000;
 }
 .show{
     display: block !important;
     opacity: 0.5;
 }
 .higherNav{
-    width: 25%;
+    width: 25vw;
 }
 
 main{
@@ -130,7 +140,7 @@ header h2{
     padding-left: 2%;
 
 }
-#img{
+.imgInAccount{
     width: 50px;
     height: 100%;
     background-color: #000;
@@ -144,6 +154,8 @@ header h2{
     justify-content: center;
     cursor: pointer;
     padding-right: 2%;
+    border: none;
+    background:none;
 
 }
 #more > span{
@@ -168,18 +180,6 @@ section{
      grid-template-columns: 1fr 1fr 1fr;
      padding: 2%;
 
-}
-#tasks{
-    box-sizing: border-box;
-    grid-area: tasks;
-    padding:0% 2%;
-    background-color: #6e6e6e80;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    overflow: scroll;
-    border: none;
 }
 legend{
     margin: auto;
@@ -208,19 +208,62 @@ legend{
     background-color: #ffffff !important;
     color: #000000;
 }
-
+#tasks{
+    grid-area: tasks; 
+}
 #chart{
     grid-area: chart;
-    background-color: #6e6e6e80;
 }
 #activity{
     grid-area: activity;
-    background-color: #6e6e6e80;
 }
 #points{
     grid-area: points;
-    background-color: #6e6e6e80;
 }
+.elementInSection{
+    box-sizing: border-box;
+    padding:0% 2%;
+    background-color: #6e6e6e80;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: scroll;
+    border: none;
+    box-shadow: 5px 5px 10px #00000069;
+}
+#accountPanel{
+    display: none;
+    top:40%;
+    left: 51.25%;
+    position:fixed;
+    align-self: start;
+    width: 20%;
+    height: 40vh;
+    background-color:#b9b9b9;
+    border-radius: 25px;
+    box-shadow:5px 5px 20px #000000;
+    transform: translate(-50%, -50%);
+}
+.showPanel{
+    display: flex !important;
+    flex-direction: column;
+}
+.showPanel > div{
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid black;
+}
+#close{
+    margin: 0;
+    align-self: self-start;
+    color: #FF0000;
+    font-weight: 900;
+    font-size: large;
+    cursor: pointer;
+}
+
 
 
 
